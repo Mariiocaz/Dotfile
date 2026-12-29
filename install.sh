@@ -159,7 +159,7 @@ if ! $PRUEBA; then
 
     # Primer wallpaper; los colores se generan solos al entrar a Hyprland
     cache="$HOME/.cache/ml4w/hyprland-dotfiles"
-    wall="$HOME/.config/ml4w/wallpapers/default.jpg"
+    wall="$HOME/.config/ml4w/wallpapers/1405995.png"
     [ -s "$cache/current_wallpaper" ] || echo "$wall" > "$cache/current_wallpaper"
     if [ ! -f "$cache/blurred_wallpaper.png" ] && command -v magick >/dev/null; then
         magick "$wall" -resize 75% -blur 50x30 "$cache/blurred_wallpaper.png"

@@ -1,6 +1,18 @@
 # Wallpapers que se incluyen en el repositorio (uno por linea).
-# Estos vienen con ML4W. Para sumar otro, escribe su nombre y ejecuta ./sync.sh
+# Para sumar otro, escribe su nombre y ejecuta ./sync.sh
 # Ojo: el repositorio es publico; agrega solo imagenes que puedas compartir.
+
+# El que se usa al instalar (ver install.sh)
+1405995.png
+
+# Agregados
+860193.png
+984658.jpg
+1123556.png
+1281557.jpg
+1394794.png
+
+# Vienen con ML4W
 default.jpg
 golden-horizon.jpg
 minimal-waves.jpg

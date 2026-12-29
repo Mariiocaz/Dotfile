@@ -4,6 +4,8 @@ Mi escritorio Hyprland para Arch y CachyOS: gris casi puro, con un acento cálid
 
 Al cambiar el wallpaper cambian también los colores de la barra, el lanzador, los paneles, las notificaciones, la terminal, los bordes y la pantalla de inicio de sesión.
 
+![Escritorio con la barra, una terminal y el wallpaper](assets/escritorio.png)
+
 ## Instalación rápida
 
 ```bash
@@ -64,7 +66,7 @@ Uso fish como shell. Para dejarlo por defecto: `chsh -s /usr/bin/fish`. La confi
 | `Super` + `Ctrl` + `L` / `P` | Bloquear / menú de apagado |
 | `Super` + `Ctrl` + `K` | Ver todos los atajos |
 
-Los wallpapers van en `~/.config/ml4w/wallpapers`.
+Los wallpapers van en `~/.config/ml4w/wallpapers`. La instalación trae varios y parte con el de la foto.
 
 ## Volver atrás
 
@@ -84,23 +86,44 @@ sudo ~/.local/share/hyde-sddm/desinstalar.sh
 
 ## Actualizar
 
-Para traer los cambios del repositorio a un equipo:
+### Subir los cambios de tu equipo al repositorio
+
+Cuando cambies algo del escritorio (atajos, barra, colores, etc.):
 
 ```bash
-git pull && ./install.sh
+cd ~/Dotfile                               # la carpeta donde clonaste el repositorio
+git pull                                   # 1. trae lo último de GitHub
+./sync.sh                                  # 2. copia la configuración de este equipo
+git status && git diff                     # 3. revisa qué cambió
+git add -A                                 # 4. guarda y sube
+git commit -m "Describe aquí el cambio"
+git push
 ```
 
-Esto reemplaza los ajustes que hayas hecho en ese equipo, después de respaldarlos.
+`sync.sh` cambia tu carpeta personal por `@HOME@` y se detiene si encuentra algo que parezca una clave. Aun así, revisa los cambios antes de subirlos, porque el repositorio es público.
 
-Para guardar en el repositorio los cambios hechos en el equipo:
+Los colores cambian con cada wallpaper, así que es normal ver varios archivos `colors` en la lista.
+
+Hay cosas que `sync.sh` no agrega solo. Anótalas antes de ejecutarlo:
+
+| Para agregar | Escríbelo en |
+| --- | --- |
+| La configuración de otro programa | `items.txt`, por ejemplo `.config/mpv` |
+| Un wallpaper | `wallpapers.txt`, solo el nombre del archivo |
+| Un paquete | `packages/desktop.txt`, o `packages/aur.txt` si es del AUR |
+| Una app personal | `packages/apps.txt` o `packages/flatpak.txt` |
+
+Si solo editas el README o los scripts, no hace falta `sync.sh`.
+
+### Traer los cambios del repositorio a otro equipo
 
 ```bash
-./sync.sh
-git diff
-git add -A && git commit -m "Actualiza configuración" && git push
+cd ~/Dotfile
+git pull
+./install.sh
 ```
 
-`sync.sh` cambia tu carpeta personal por `@HOME@` y se detiene si encuentra algo que parezca una clave. Revisa igual el `git diff` antes de subirlo.
+Con `./install.sh --no-packages` se copia solo la configuración, sin actualizar el sistema. En ambos casos se reemplazan los ajustes hechos en ese equipo, después de respaldarlos.
 
 ## Qué hay aquí
 
@@ -111,12 +134,13 @@ sync.sh         Copia la configuración del equipo al repositorio
 items.txt       Archivos y carpetas que forman el entorno
 wallpapers.txt  Wallpapers incluidos
 packages/       Listas de paquetes
+assets/         Imágenes de este README
 home/           La configuración, con la misma estructura que tu carpeta personal
 ```
 
 ## Créditos y licencia
 
-- [ML4W Dotfiles](https://github.com/mylinuxforwork/dotfiles), de Stephan Raabe: la base de todo esto y los wallpapers incluidos.
+- [ML4W Dotfiles](https://github.com/mylinuxforwork/dotfiles), de Stephan Raabe: la base de todo esto y parte de los wallpapers.
 - [HyDE](https://github.com/HyDE-Project/HyDE): inspiración del diseño.
 - [quickshell-overview](https://github.com/Shanu-Kumawat/quickshell-overview), a partir de [illogical-impulse](https://github.com/end-4/dots-hyprland): la vista general.
 - [Kora](https://github.com/bikass/kora): los iconos. `kora-minimal` es una versión recoloreada.
