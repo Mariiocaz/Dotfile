@@ -39,8 +39,8 @@ icon-avatar {
     size:             9em;
     horizontal-align: 0.5;
     border:           2px;
-    border-color:     @outline-variant;
-    border-radius:    12px;
+    border-color:     rgba(255, 255, 255, 90%);
+    border-radius:    calc( 4.5em + 2px );
 }
 
 textbox-usuario {
