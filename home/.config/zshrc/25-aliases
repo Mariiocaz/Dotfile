@@ -7,9 +7,9 @@
 # -----------------------------------------------------
 alias ..='cd ..'
 alias c='clear'
-alias nf='fastfetch'
-alias pf='fastfetch'
-alias ff='fastfetch'
+alias nf='~/.config/ml4w/scripts/hyde-fastfetch'
+alias pf='~/.config/ml4w/scripts/hyde-fastfetch'
+alias ff='~/.config/ml4w/scripts/hyde-fastfetch'
 alias ls='eza -a --icons=always'
 alias ll='eza -al --icons=always'
 alias lt='eza -a --tree --level=1 --icons=always'

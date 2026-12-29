@@ -59,6 +59,13 @@ La foto y el nombre quedan solo en tu equipo: `sync.sh` no los copia al reposito
 
 Uso fish como shell. Para dejarlo por defecto: `chsh -s /usr/bin/fish`. La configuración de zsh también viene, pero necesita [Oh My Zsh](https://ohmyz.sh) y sus plugins, que no se instalan aquí.
 
+Para que la terminal de VS Code muestre los iconos y el logo, agrega esto a su `settings.json`:
+
+```json
+"terminal.integrated.fontFamily": "JetBrainsMono Nerd Font",
+"terminal.integrated.enableImages": true
+```
+
 ## Atajos principales
 
 | Atajo | Acción |

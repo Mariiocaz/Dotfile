@@ -26,6 +26,6 @@ finder() {
 # -----------------------------------------------------
 if [[ $(tty) == *"pts"* ]]; then
     if [ ! -f $HOME/.config/ml4w/settings/hide-fastfetch ]; then
-        fastfetch
+        $HOME/.config/ml4w/scripts/hyde-fastfetch
     fi
 fi

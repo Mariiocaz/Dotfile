@@ -6,5 +6,5 @@
 # Fastfetch
 # -----------------------------------------------------
 if status is-interactive
-fastfetch
+$HOME/.config/ml4w/scripts/hyde-fastfetch
 end

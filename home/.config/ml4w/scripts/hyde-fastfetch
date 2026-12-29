@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# fastfetch con el logo en el formato que entiende cada terminal
+if [ "${TERM:-}" = xterm-kitty ] || [ "${TERM:-}" = xterm-ghostty ]; then
+    exec fastfetch "$@"
+elif [ "${TERM_PROGRAM:-}" = vscode ]; then
+    sleep 0.4   # recien abierta, la terminal de VS Code todavia no muestra imagenes
+    exec fastfetch --logo-type iterm --logo-width 12 --logo-height 6 "$@"
+else
+    # Sin imagenes: logo de texto
+    exec fastfetch --logo-type builtin --logo arch_small --logo-padding-top 4 "$@"
+fi
