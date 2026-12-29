@@ -10,7 +10,7 @@ FloatingWindow {
     visible: false
     title: "Dotfiles Settings"
     implicitWidth: 900
-    implicitHeight: 600
+    implicitHeight: 720
 
     IpcHandler {
         target: "settings"
@@ -29,6 +29,8 @@ FloatingWindow {
     
     property var settingsData: []
     property int selectedGroupIndex: 0
+    readonly property bool onPersonalize: settingsData[selectedGroupIndex]?.page === "personalize"
+    onVisibleChanged: if (visible) personalize.refresh()
     
     // Load and parse the JSON configuration on startup
     Process {
@@ -43,7 +45,12 @@ FloatingWindow {
                 }
 
                 try {
-                    root.settingsData = JSON.parse(rawOutput);
+                    root.settingsData = [{
+                        "group": "Personalize",
+                        "description": "Photo, wallpaper and look.",
+                        "page": "personalize",
+                        "settings": []
+                    }].concat(JSON.parse(rawOutput));
                 } catch(e) {
                     console.log("Error parsing JSON: ", e);
                 }
@@ -121,8 +128,16 @@ FloatingWindow {
                     font.family: Theme.fontFamily
                 }
 
+                PersonalizePage {
+                    id: personalize
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    visible: root.onPersonalize
+                }
+
                 // Settings Fields
                 ListView {
+                    visible: !root.onPersonalize
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     clip: true

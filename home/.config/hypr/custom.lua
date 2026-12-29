@@ -7,12 +7,24 @@ local function con_alfa(color, alfa)
     return (color:gsub("%x%x%)$", alfa .. ")"))
 end
 
+-- Bordes, espacios y redondeo: se eligen en los ajustes (SUPER + I) y se guardan
+-- en ~/.config/ml4w/settings/hyde-look
+local look = { border = 2, gaps = 8, rounding = 10 }
+local archivo = io.open(os.getenv("HOME") .. "/.config/ml4w/settings/hyde-look", "r")
+if archivo then
+    for linea in archivo:lines() do
+        local clave, valor = linea:match("^(%a+)=(%d+)$")
+        if clave and look[clave] then look[clave] = tonumber(valor) end
+    end
+    archivo:close()
+end
+
 -- PASO 1: ventanas -----------------------------------------------------------
 hl.config({
     general = {
-        gaps_in     = 3,
-        gaps_out    = 8,
-        border_size = 2,
+        gaps_in     = math.floor(look.gaps * 3 / 8 + 0.5),
+        gaps_out    = look.gaps,
+        border_size = look.border,
         col = {
             -- Neutro y tenue: grises del wallpaper (matugen) con transparencia
             active_border   = con_alfa(outline, "b3"),
@@ -29,7 +41,7 @@ hl.config({
         },
     },
     decoration = {
-        rounding = 10,
+        rounding = look.rounding,
         shadow = { enabled = false },
         blur = {
             enabled        = true,
@@ -41,10 +53,7 @@ hl.config({
     },
 })
 
--- Animaciones: el preset "dynamic" de ML4W usa las mismas curvas que HyDE
-load_variant("animations-dynamic.lua", "animations")
--- El degradado del borde gira una vez al enfocar, no en bucle (gasta menos GPU)
-hl.animation({ leaf = "borderangle", enabled = true, speed = 30, bezier = "liner", style = "once" })
+-- Las animaciones se eligen en los ajustes (Appearance): animations-hyde.lua
 
 -- PASO 4: transparencias suaves (activa / inactiva), como HyDE pero mas discretas.
 -- "override" hace que el valor sea exacto y no se multiplique con el de ML4W.
@@ -82,8 +91,8 @@ hl.window_rule({
     match = { title = "^Dotfiles Settings$", class = "^org.quickshell$" },
     float = true,
     center = true,
-    pin = true,
-    size = "900 600"
+    -- sin pin: fijada taparia el selector de fotos
+    size = "900 720"
 })
 
 -- PANTALLAS: respeta lo elegido con SUPER + P al recargar ------------------------

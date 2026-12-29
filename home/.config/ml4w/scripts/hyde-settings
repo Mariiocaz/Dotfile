@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Abre o cierra la ventana de ajustes
+APP="$HOME/.local/share/ml4w-dotfiles-settings/quickshell"
+qs -p "$APP" ipc call settings toggle 2>/dev/null && exit 0
+PROFILE="com.ml4w.dotfiles" setsid -f qs -p "$APP" >/dev/null 2>&1
+for _ in $(seq 25); do
+    sleep 0.2
+    qs -p "$APP" ipc call settings toggle 2>/dev/null && exit 0
+done
+notify-send -a "Settings" "Settings could not be opened"
+exit 1

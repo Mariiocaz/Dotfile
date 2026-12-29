@@ -6,10 +6,10 @@ ORIGEN="$(cd "$(dirname "$0")" && pwd)/tema"
 DESTINO=/usr/share/sddm/themes/hyde-minimal
 install -d -m 755 "$DESTINO" /etc/sddm.conf.d
 install -m 644 "$ORIGEN/Main.qml" "$ORIGEN/theme.conf" "$ORIGEN/metadata.desktop" "$DESTINO/"
-# Solo esta carpeta (imagen y colores) queda a nombre del usuario, para que
+# Solo esta carpeta (imagenes, colores y nombre) queda a nombre del usuario, para que
 # el fondo se actualice sin contrasena. El codigo del tema es de root.
 install -d -m 755 -o "$SUDO_USER" "$DESTINO/datos"
-sudo -u "$SUDO_USER" cp "$ORIGEN/datos/fondo.png" "$ORIGEN/datos/colores.conf" "$DESTINO/datos/"
+sudo -u "$SUDO_USER" -H "$(dirname "$ORIGEN")/../../bin/hyde-sddm-sync" "$DESTINO/datos"
 ln -sfn datos/colores.conf "$DESTINO/theme.conf.user"
 printf '[Theme]\nCurrent=hyde-minimal\n' > /etc/sddm.conf.d/10-hyde.conf
 # Teclado de EE. UU. en el inicio de sesion y en las consolas de texto, igual que

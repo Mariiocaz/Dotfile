@@ -8,6 +8,7 @@ hyprshutdown
 hyprsunset
 xdg-desktop-portal-hyprland
 xdg-desktop-portal-gtk
+xdg-user-dirs
 # --- Barra, lanzador, paneles, notificaciones, wallpaper
 waybar
 rofi
@@ -59,6 +60,7 @@ tesseract-data-eng
 upower
 wireplumber
 wl-clipboard
+zenity
 # --- Terminal y apps basicas
 blueman
 btop

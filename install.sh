@@ -164,13 +164,16 @@ if ! $PRUEBA; then
     if [ ! -f "$cache/blurred_wallpaper.png" ] && command -v magick >/dev/null; then
         magick "$wall" -resize 75% -blur 50x30 "$cache/blurred_wallpaper.png"
     fi
+    if command -v magick >/dev/null && command -v jq >/dev/null; then
+        "$HOME/.config/ml4w/scripts/hyde-avatar" >/dev/null || true
+        "$HOME/.config/ml4w/scripts/hyde-lock" images || aviso "La pantalla de bloqueo saldra sin fondo hasta que cambies el wallpaper."
+    fi
 fi
 
 # --- Inicio de sesion ---------------------------------------------------------
 if $SDDM; then
     paso "Pantalla de inicio de sesion (SDDM)"
     tema="$HOME/.local/share/hyde-sddm"
-    hacer "$HOME/.local/bin/hyde-sddm-sync" "$tema/tema/datos"
     hacer sudo "$tema/instalar.sh"
     if [ ! -e /etc/systemd/system/display-manager.service ]; then
         hacer sudo systemctl enable sddm.service

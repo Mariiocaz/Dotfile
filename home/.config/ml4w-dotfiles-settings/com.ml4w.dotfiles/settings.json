@@ -73,25 +73,6 @@
     "group":"Appearance",
     "description":"Change some settings to customize the look and feel.",
     "settings":[{
-      "name": "Rofi Border Size",
-      "id": "rofi_bordersize",
-      "instructions": "Enter the border size for rofi",
-      "file": "~/.config/ml4w/settings/rofi-border.rasi",
-      "type": "choose",
-      "mode": "replace",
-      "match": "border-width: .*px",
-      "default": "2",
-      "options": ["0", "1", "2","3","4","5"]
-    },{
-      "name": "Rofi Font",
-      "id": "rofi_font",
-      "instructions": "Enter the font type for rofi",
-      "file": "~/.config/ml4w/settings/rofi-font.rasi",
-      "type": "textfield",
-      "mode": "replace",
-      "match": "configuration { font: \".*\"; }",
-      "default": "Fira Sans 11"
-    },{
       "name": "Blur Effect",
       "id": "blur_effect",
       "instructions": "Enter the value for the blur effect",
@@ -108,30 +89,9 @@
         "folder": "~/.config/hypr/conf/animations",
         "mode": "replace",
         "match": "local name = \".*\"",
-        "default": "default.lua",
-        "filetypes": ".lua"
-    },{
-        "name": "Decoration Variants",
-        "id": "variant_decoration",
-        "instructions": "Choose your preferred decoration variant:",
-        "file": "~/.config/hypr/conf/decoration.lua",
-        "type": "files",
-        "folder": "~/.config/hypr/conf/decorations",
-        "mode": "replace",
-        "match": "local name = \".*\"",
-        "default": "default.lua",
-        "filetypes": ".lua"
-    },{
-        "name": "Window Variants",
-        "id": "variant_window",
-        "instructions": "Choose your preferred window variant:",
-        "file": "~/.config/hypr/conf/window.lua",
-        "type": "files",
-        "folder": "~/.config/hypr/conf/windows",
-        "mode": "replace",
-        "match": "local name = \".*\"",
-        "default": "default.lua",
-        "filetypes": ".lua"
+        "default": "animations-hyde.lua",
+        "filetypes": ".lua",
+        "post_command": "hyprctl reload"
     },{
         "name": "Layout Variants",
         "id": "variant_layout",

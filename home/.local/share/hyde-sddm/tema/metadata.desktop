@@ -2,7 +2,7 @@
 Name=HyDE Minimal
 Description=Mismo aspecto que la pantalla de bloqueo (hyprlock)
 Type=sddm-theme
-Version=1.0
+Version=2.0
 MainScript=Main.qml
 ConfigFile=theme.conf
 Theme-Id=hyde-minimal

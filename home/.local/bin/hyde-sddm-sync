@@ -1,12 +1,40 @@
 #!/usr/bin/env bash
-# Copia el wallpaper difuminado y los colores actuales al inicio de sesion (SDDM).
-# Lo llama ml4w-wallpaper cada vez que cambia el fondo.
+# Copia al inicio de sesion (SDDM) el wallpaper, los colores, la foto y el nombre.
+# Lo llaman ml4w-wallpaper al cambiar el fondo y hyde-personalize al cambiar la foto.
 set -eu
 DATOS="${1:-/usr/share/sddm/themes/hyde-minimal/datos}"
 [ -w "$DATOS" ] || exit 0
-cp "$HOME/.cache/ml4w/hyprland-dotfiles/blurred_wallpaper.png" "$DATOS/fondo.png.tmp"
-mv "$DATOS/fondo.png.tmp" "$DATOS/fondo.png"
-jq -r '"[General]\nsurface=\(.surface)\nsurface_high=\(.surface_container_high)\nline=\(.outline_variant)\noutline=\(.outline)\ntext=\(.on_surface_variant)\ntext_strong=\(.on_surface)\nprimary=\(.primary)\nerror=\(.error)"' \
-    "$HOME/.config/ml4w/colors/colors.json" > "$DATOS/colores.conf.tmp"
-mv "$DATOS/colores.conf.tmp" "$DATOS/colores.conf"
-chmod 644 "$DATOS/fondo.png" "$DATOS/colores.conf"
+CACHE="$HOME/.cache/ml4w/hyprland-dotfiles"
+
+poner() { chmod 644 "$1"; mv -f "$1" "$2"; }   # cambio de una vez, sin archivos a medias
+
+# Fondos: solo si cambio el wallpaper
+wall="$(cat "$CACHE/current_wallpaper")"
+marca="$(stat -Lc '%n %Y %s' "$wall" "$0" | md5sum)"
+if [ "$(cat "$DATOS/.origen" 2>/dev/null)" != "$marca" ] || [ ! -f "$DATOS/nitido.jpg" ]; then
+    magick "${wall}[0]" -auto-orient -alpha off -resize '2560x2560>' -strip -quality 92 "$DATOS/tmp.jpg"
+    # Mismo difuminado que el panel de hyde-lock
+    magick "$DATOS/tmp.jpg" -resize 480x -blur 0x18 -brightness-contrast -22x-8 "$DATOS/tmp.png"
+    poner "$DATOS/tmp.png" "$DATOS/panel.png"
+    poner "$DATOS/tmp.jpg" "$DATOS/nitido.jpg"
+    echo "$marca" > "$DATOS/.origen"
+fi
+
+# Foto en circulo y nombre
+nombre="$("$HOME/.config/ml4w/scripts/hyde-avatar" | tr -d '"\\')"
+magick "$CACHE/avatar.png" -resize 256x256 \( -size 256x256 xc:black -fill white -draw 'circle 127.5,127.5 127.5,0.5' \) \
+    -alpha off -compose CopyOpacity -composite "$DATOS/tmp.png"
+poner "$DATOS/tmp.png" "$DATOS/avatar.png"
+
+{
+    jq -r '"[General]\nsurface=\(.surface)\nsurface_high=\(.surface_container_high)\nline=\(.outline_variant)\noutline=\(.outline)\ntext=\(.on_surface_variant)\ntext_strong=\(.on_surface)\nprimary=\(.primary)\nerror=\(.error)"' \
+        "$HOME/.config/ml4w/colors/colors.json"
+    printf 'usuario="%s"\nnombre="%s"\n' "$(id -un)" "$nombre"
+} > "$DATOS/colores.conf.tmp"
+poner "$DATOS/colores.conf.tmp" "$DATOS/colores.conf"
+# La version anterior del tema usaba fondo.png
+if grep -qs 'fondo.png' "$DATOS/../Main.qml"; then
+    cp "$CACHE/blurred_wallpaper.png" "$DATOS/tmp.png" && poner "$DATOS/tmp.png" "$DATOS/fondo.png"
+else
+    rm -f "$DATOS/fondo.png"
+fi

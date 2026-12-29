@@ -32,6 +32,20 @@ El instalador actualiza el sistema, instala los paquetes, guarda tu configuraci�
 - Hyprland con configuración en Lua. Está probado con la versión 0.57.2.
 - Conexión a internet. Si no tienes `yay` ni `paru`, se instala `yay`.
 
+## Personalizar
+
+Abre los ajustes con `Super` + `I`, o busca "Settings" en el lanzador. En la página **Personalize** puedes cambiar, sin editar archivos:
+
+- Tu foto y tu nombre, que aparecen en el lanzador, en la pantalla de bloqueo y en el inicio de sesión. Sin foto se muestra tu inicial.
+- El wallpaper, y con él todos los colores.
+- El modo claro u oscuro.
+- El estilo de la barra.
+- El borde, los espacios y el redondeo de las ventanas. *Reset* vuelve a los valores originales.
+
+Las animaciones se eligen en la página **Appearance**.
+
+La foto y el nombre quedan solo en tu equipo: `sync.sh` no los copia al repositorio.
+
 ## Ajustes según tu equipo
 
 | Qué | Dónde |
@@ -40,7 +54,7 @@ El instalador actualiza el sistema, instala los paquetes, guarda tu configuraci�
 | Teclado (viene en EE. UU. internacional) | `~/.config/hypr/input.lua` |
 | Variables para NVIDIA | En `~/.config/hypr/conf/environment.lua`, cambia `default.lua` por `nvidia.lua` |
 | Programas que se abren al entrar | `~/.config/hypr/conf/autostart.lua` |
-| Bordes, espacios, transparencias | `~/.config/hypr/custom.lua` |
+| Transparencias, desenfoque y color de los bordes | `~/.config/hypr/custom.lua` |
 | Cuánto color tienen los grises | `TINTE` en `~/.local/bin/matugen` (0 es gris puro) |
 
 Uso fish como shell. Para dejarlo por defecto: `chsh -s /usr/bin/fish`. La configuración de zsh también viene, pero necesita [Oh My Zsh](https://ohmyz.sh) y sus plugins, que no se instalan aquí.
@@ -51,6 +65,7 @@ Uso fish como shell. Para dejarlo por defecto: `chsh -s /usr/bin/fish`. La confi
 | --- | --- |
 | `Super` + `Enter` | Terminal |
 | `Super` + `Ctrl` + `Enter` | Lanzador de aplicaciones |
+| `Super` + `I` | Ajustes |
 | `Super` + `B` / `E` | Navegador / archivos |
 | `Super` + `Q` | Cerrar ventana |
 | `Super` + `F` / `T` | Pantalla completa / ventana flotante |
@@ -123,7 +138,7 @@ git pull
 ./install.sh
 ```
 
-Con `./install.sh --no-packages` se copia solo la configuración, sin actualizar el sistema. En ambos casos se reemplazan los ajustes hechos en ese equipo, después de respaldarlos.
+Si cambió la pantalla de inicio de sesión, agrega `--sddm`. Con `./install.sh --no-packages` se copia solo la configuración, sin actualizar el sistema. En ambos casos se reemplazan los ajustes hechos en ese equipo, después de respaldarlos.
 
 ## Qué hay aquí
 

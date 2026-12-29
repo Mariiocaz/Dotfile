@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# Piezas de la pantalla de bloqueo (hypr/hyprlock.conf).
+#   images  prepara el fondo de cada pantalla: panel izquierdo difuminado, resto nitido
+#   name    nombre del usuario
+#   song    cancion que suena, o nada
+set -u
+CACHE="$HOME/.cache/ml4w/hyprland-dotfiles"
+PANEL=34   # ancho del panel, en % de la pantalla (hyprlock.conf centra los textos en la mitad)
+
+escapar() { sed 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g'; }
+
+componer() {  # ANCHO ALTO SALIDA
+    local panel=$(( $1 * PANEL / 100 ))
+    magick "$wall[0]" -auto-orient -alpha off -resize "$1x$2^" -gravity center -extent "$1x$2" +repage \
+        \( +clone -gravity northwest -crop "${panel}x$2+0+0" +repage -resize 12.5% -blur 0x9 -resize "${panel}x$2!" -brightness-contrast -22x-8 \) \
+        -gravity northwest -composite "$CACHE/lock.tmp.png" && mv "$CACHE/lock.tmp.png" "$3"
+}
+
+case "${1:-}" in
+    images)
+        wall="$(cat "$CACHE/current_wallpaper" 2>/dev/null)"
+        [ -f "$wall" ] || exit 1
+        exec 9>"$CACHE/lock.lock"; flock 9
+        # nombre ancho alto; con pantallas giradas se invierten
+        pantallas="$(hyprctl monitors all -j 2>/dev/null | jq -r '.[] | select(.width > 0 and .height > 0) | if .transform % 2 == 1 then "\(.name) \(.height) \(.width)" else "\(.name) \(.width) \(.height)" end' 2>/dev/null)"
+        marca="$(stat -Lc '%n %Y %s' "$wall" "$0"; echo "$pantallas")"
+        [ -f "$CACHE/lock-default.png" ] && [ "$(cat "$CACHE/lock.origen" 2>/dev/null)" = "$marca" ] && exit 0
+        # Para una pantalla que se conecte despues
+        componer 1920 1080 "$CACHE/lock-default.png" || exit 1
+        : > "$CACHE/hyprlock-pantallas.conf.tmp"
+        while read -r nombre ancho alto; do
+            [ -n "$nombre" ] || continue
+            componer "$ancho" "$alto" "$CACHE/lock-$nombre.png" || continue
+            printf 'background {\n    monitor = %s\n    path = %s\n    zindex = 0\n}\n' "$nombre" "$CACHE/lock-$nombre.png" >> "$CACHE/hyprlock-pantallas.conf.tmp"
+        done <<< "$pantallas"
+        mv "$CACHE/hyprlock-pantallas.conf.tmp" "$CACHE/hyprlock-pantallas.conf"
+        echo "$marca" > "$CACHE/lock.origen"
+        ;;
+    name) "$HOME/.config/ml4w/scripts/hyde-avatar" | escapar ;;
+    song)
+        [ "$(playerctl status 2>/dev/null)" = Playing ] || exit 0
+        titulo="$(playerctl metadata title 2>/dev/null)"; artista="$(playerctl metadata artist 2>/dev/null)"
+        [ ${#titulo} -gt 30 ] && titulo="${titulo:0:29}…"
+        [ ${#artista} -gt 22 ] && artista="${artista:0:21}…"
+        printf '%s  \U000F075A  %s' "$titulo" "$artista" | escapar
+        ;;
+    *) echo "Uso: hyde-lock images | name | song"; exit 1 ;;
+esac

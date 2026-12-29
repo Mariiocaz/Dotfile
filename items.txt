@@ -30,6 +30,7 @@
 .local/bin/matugen
 .local/bin/ml4w-dotfiles-settings
 .local/bin/monitor-mode.sh
+.local/share/applications/hyde-settings.desktop
 .local/share/hyde-sddm
 .local/share/icons/kora-minimal
 .local/share/ml4w-dotfiles-settings

@@ -253,6 +253,9 @@ else
     reload_pywalfox
     reload_swaync
     generate_image_variants
+    # Pantalla de bloqueo: foto o inicial del usuario y fondos
+    "$HOME/.config/ml4w/scripts/hyde-avatar" >/dev/null
+    "$HOME/.config/ml4w/scripts/hyde-lock" images || warn "No se pudo preparar la pantalla de bloqueo"
     # Inicio de sesion (SDDM) con el mismo fondo y colores
     "$HOME/.local/bin/hyde-sddm-sync" || warn "No se pudo actualizar el inicio de sesion"
 fi

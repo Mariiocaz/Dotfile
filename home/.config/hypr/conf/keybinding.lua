@@ -8,3 +8,5 @@ hl.bind("SUPER + P", hl.dsp.exec_cmd("~/.local/bin/monitor-mode.sh"))
 
 hl.bind("SUPER + Pause", hl.dsp.exec_cmd("systemctl suspend"))
 
+-- Ventana de ajustes (foto, wallpaper, barra...)
+hl.bind("SUPER + I", hl.dsp.exec_cmd("~/.config/ml4w/scripts/hyde-settings"), { description = "Open the settings" })

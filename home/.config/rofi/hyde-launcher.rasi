@@ -17,11 +17,40 @@ imagebox {
     padding:          1em;
     orientation:      vertical;
     background-image: url("~/.cache/ml4w/hyprland-dotfiles/square_wallpaper.png", height);
-    children:         [ "inputbar", "dummy", "mode-switcher" ];
+    children:         [ "inputbar", "perfil", "mode-switcher" ];
 }
 
 dummy {
     expand:           true;
+}
+
+/* Foto (~/.face) y nombre del usuario; los prepara ml4w/scripts/hyde-avatar */
+perfil {
+    expand:           true;
+    orientation:      vertical;
+    spacing:          0.7em;
+    padding:          0 3.4em;
+    children:         [ "dummy", "icon-avatar", "textbox-usuario", "dummy" ];
+}
+
+icon-avatar {
+    expand:           false;
+    filename:         "~/.cache/ml4w/hyprland-dotfiles/avatar.png";
+    size:             9em;
+    horizontal-align: 0.5;
+    border:           2px;
+    border-color:     @outline-variant;
+    border-radius:    12px;
+}
+
+textbox-usuario {
+    expand:           false;
+    content:          env(ROFI_USUARIO, "");
+    padding:          0.5em 1em;
+    border-radius:    10px;
+    horizontal-align: 0.5;
+    background-color: @surface;
+    text-color:       @on-surface;
 }
 
 mode-switcher {

@@ -1,0 +1,77 @@
+#!/usr/bin/env bash
+# Cambios de la pagina "Personalize" de los ajustes. Tambien sirve desde la terminal.
+set -u
+SCRIPTS="$HOME/.config/ml4w/scripts"
+AJUSTES="$HOME/.config/ml4w/settings"
+GTK3="$HOME/.config/gtk-3.0/settings.ini"
+GTK4="$HOME/.config/gtk-4.0/settings.ini"
+LOOK="$AJUSTES/hyde-look"                         # lo lee hypr/custom.lua
+NOMBRE="$HOME/.local/share/hyde/display-name"   # fuera de los dotfiles: es personal
+
+avisar() { notify-send -a "Settings" "$1" "${2:-}"; }
+
+poner_foto() {
+    if ! magick identify "${1}[0]" >/dev/null 2>&1; then
+        avisar "Photo not changed" "That file is not an image."
+        return 1
+    fi
+    [ "$(readlink -f "$1")" = "$(readlink -f "$HOME/.face")" ] && return 0
+    cp --remove-destination "$1" "$HOME/.face" && chmod 644 "$HOME/.face"
+}
+
+# La foto y el nombre tambien salen en el inicio de sesion, si esta instalado
+inicio_de_sesion() { setsid -f "$HOME/.local/bin/hyde-sddm-sync" >/dev/null 2>&1; }
+
+valor() { local v; v="$(sed -n "s/^$1=\([0-9]\{1,2\}\)$/\1/p" "$LOOK" 2>/dev/null | head -n1)"; echo "${v:-$2}"; }
+
+case "${1:-}" in
+    status)
+        jq -nc --arg name "$("$SCRIPTS/hyde-avatar")" \
+            --argjson photo "$([ -f "$HOME/.face" ] && echo true || echo false)" \
+            --argjson dark "$(grep -q '^gtk-application-prefer-dark-theme=1' "$GTK3" && echo true || echo false)" \
+            --arg bar "$(sed 's#.*/##; s/[[:space:]]*$//' "$AJUSTES/waybar-theme.sh")" \
+            --argjson border "$(valor border 2)" --argjson gaps "$(valor gaps 8)" --argjson rounding "$(valor rounding 10)" \
+            '{name:$name, photo:$photo, dark:$dark, bar:$bar, border:$border, gaps:$gaps, rounding:$rounding}'
+        ;;
+    photo)
+        if [ -n "${2:-}" ]; then archivo="$2"; else
+            inicio="$(xdg-user-dir PICTURES 2>/dev/null)"; [ -d "$inicio" ] || inicio="$HOME"
+            archivo="$(zenity --file-selection --title="Choose a photo" --filename="$inicio/" \
+                --file-filter="Images | *.png *.PNG *.jpg *.JPG *.jpeg *.JPEG *.webp *.WEBP" 2>/dev/null)" || exit 0
+        fi
+        poner_foto "$archivo" && inicio_de_sesion
+        ;;
+    photo-remove)
+        # a la papelera, por si era la unica copia
+        [ ! -e "$HOME/.face" ] || gio trash "$HOME/.face"
+        inicio_de_sesion
+        ;;
+    name)
+        nuevo="$(printf '%s' "${2:-}" | tr -d '\n\r"\\' | sed 's/^ *//; s/ *$//')"
+        mkdir -p "$(dirname "$NOMBRE")"
+        if [ -n "$nuevo" ]; then printf '%s\n' "$nuevo" > "$NOMBRE"; else rm -f "$NOMBRE"; fi
+        inicio_de_sesion
+        ;;
+    mode)
+        "$SCRIPTS/ml4w-toggle-theme" >/dev/null
+        valor="$(sed -n 's/^gtk-application-prefer-dark-theme=//p' "$GTK3")"
+        sed -i "s/^gtk-application-prefer-dark-theme=.*/gtk-application-prefer-dark-theme=$valor/" "$GTK4"
+        ;;
+    bar)
+        [ -d "$HOME/.config/waybar/themes/hyde/${2:?}" ] || exit 1
+        echo "/hyde;/hyde/$2" > "$AJUSTES/waybar-theme.sh"
+        setsid -f "$HOME/.config/waybar/launch.sh" >/dev/null 2>&1
+        ;;
+    look)
+        for n in "${2:-}" "${3:-}" "${4:-}"; do [[ "$n" =~ ^(0|[1-9][0-9]?)$ ]] || { echo "Uso: hyde-personalize look BORDE ESPACIO REDONDEO" >&2; exit 1; }; done
+        printf 'border=%s\ngaps=%s\nrounding=%s\n' "$2" "$3" "$4" > "$LOOK"
+        # En modo juego solo se guarda; se aplica al salir de el
+        [ -f "$AJUSTES/gamemode-enabled" ] || hyprctl eval "hl.config({ general = { border_size = $2, gaps_out = $3, gaps_in = $(( ($3 * 3 + 4) / 8 )) }, decoration = { rounding = $4 } })" >/dev/null
+        ;;
+    wallpaper)        setsid -f "$SCRIPTS/ml4w-wallpaper-app" >/dev/null 2>&1 ;;
+    wallpaper-random) setsid -f "$SCRIPTS/ml4w-wallpaper-app" --random >/dev/null 2>&1 ;;
+    *)
+        echo "Uso: hyde-personalize status | photo [ARCHIVO] | photo-remove | name [NOMBRE] | mode | bar default|minimal|catppuccin | look BORDE ESPACIO REDONDEO | wallpaper | wallpaper-random"
+        exit 1
+        ;;
+esac

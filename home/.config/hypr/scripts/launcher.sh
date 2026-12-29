@@ -12,7 +12,12 @@ _launch_walker() {
 
 # Use Rofi
 _launch_rofi() {
-    pkill rofi || rofi -show drun -replace -i  
+    pkill -x rofi && return
+    # Foto y nombre del usuario para hyde-launcher.rasi
+    # (rofi necesita el nombre entre comillas)
+    ROFI_USUARIO="\"$("$HOME/.config/ml4w/scripts/hyde-avatar" | tr -d '"\\')\""
+    export ROFI_USUARIO
+    rofi -show drun -replace -i
 }
 
 if [ "$launcher" == "walker" ]; then

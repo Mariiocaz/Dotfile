@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Prepara la foto del usuario para el lanzador (rofi), siempre cuadrada.
+# Usa ~/.face; si no existe, dibuja la inicial del nombre con los colores actuales.
+# Solo trabaja cuando cambia la foto o los colores. Imprime el nombre a mostrar.
+CACHE="$HOME/.cache/ml4w/hyprland-dotfiles"
+SALIDA="$CACHE/avatar.png"
+COLORES="$HOME/.config/ml4w/colors/colors.json"
+
+# Nombre elegido en los ajustes; si no hay, el de la cuenta; si no, el usuario
+nombre="$(head -n1 "$HOME/.local/share/hyde/display-name" 2>/dev/null)"
+nombre="${nombre:-$(getent passwd "$(id -un)" | cut -d: -f5 | cut -d, -f1)}"
+nombre="${nombre:-$(id -un)}"
+echo "$nombre"
+
+if [ -f "$HOME/.face" ]; then origen="$HOME/.face"; tipo=foto; else origen="$COLORES"; tipo=inicial; fi
+marca="$tipo $(stat -Lc '%Y %s' "$origen" 2>/dev/null) $nombre"
+[ -f "$SALIDA" ] && [ "$(cat "$SALIDA.origen" 2>/dev/null)" = "$marca" ] && exit 0
+
+mkdir -p "$CACHE"
+tmp="$CACHE/avatar.tmp.png"
+if [ "$tipo" = foto ]; then
+    magick "${origen}[0]" -auto-orient -resize '400x400^' -gravity center -extent 400x400 "$tmp"
+else
+    fondo="$(jq -r '.surface_container_high // "#2a2a2a"' "$COLORES")"
+    acento="$(jq -r '.primary // "#e0b090"' "$COLORES")"
+    inicial="${nombre:0:1}"
+    fuente="$(fc-match -f '%{file}' 'JetBrainsMono Nerd Font:bold')"
+    magick -size 400x400 "xc:$fondo" -gravity center -font "$fuente" -pointsize 210 \
+        -fill "$acento" -annotate +0+0 "${inicial^}" "$tmp"
+fi && magick "$tmp" \( -size 400x400 xc:black -fill white -draw "roundrectangle 0,0 399,399 26,26" \) \
+    -alpha off -compose CopyOpacity -composite "$tmp" && mv "$tmp" "$SALIDA" && echo "$marca" > "$SALIDA.origen"

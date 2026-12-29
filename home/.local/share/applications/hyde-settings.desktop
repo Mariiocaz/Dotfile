@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Settings
+Comment=Photo, wallpaper, bar and default apps
+Exec=sh -c "~/.config/ml4w/scripts/hyde-settings"
+Icon=preferences-system
+Terminal=false
+Categories=Settings;
+Keywords=personalize;photo;wallpaper;theme;bar;ajustes;
