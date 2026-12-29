@@ -1,0 +1,154 @@
+#!/usr/bin/python3 -I
+"""Selector de archivos para rofi.
+
+Sin rofi (terminal o atajo) abre el selector: hyde-files [CARPETA]. Cuando lo llama rofi, como modo de
+script, entrega la lista de la carpeta actual y hace lo que se elija.
+"""
+import html, json, mimetypes, os, shutil, subprocess, sys
+from pathlib import Path
+
+HOME = Path.home()
+AJUSTES = HOME / ".config/ml4w/settings"
+MAX = 600        # entradas por carpeta o busqueda
+CARPETAS = {     # iconos propios de las carpetas personales
+    "Desktop": "user-desktop", "Documents": "folder-documents", "Downloads": "folder-download",
+    "Music": "folder-music", "Pictures": "folder-pictures", "Public": "folder-publicshare",
+    "Templates": "folder-templates", "Videos": "folder-videos", "Projects": "folder-development",
+}
+
+
+def abrir_menu():
+    if subprocess.run(["pkill", "-x", "rofi"]).returncode == 0:
+        return
+    nombre = subprocess.run([str(HOME / ".config/ml4w/scripts/hyde-avatar")], capture_output=True, text=True).stdout.strip()
+    if len(sys.argv) > 1:
+        os.environ["HYDE_FILES_DIR"] = os.path.abspath(os.path.expanduser(sys.argv[1]))
+    os.environ["ROFI_USUARIO"] = '"%s"' % nombre.replace('"', "").replace("\\", "")
+    os.execvp("rofi", ["rofi", "-show", "files", "-modes", f"files:{Path(__file__).resolve()}",
+                       "-selected-row", "1",
+                       "-theme", str(HOME / ".config/rofi/hyde-files.rasi")])
+
+
+def lanzar(*cmd):
+    subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                     start_new_session=True)
+
+
+def icono(p, es_dir):
+    if es_dir:
+        return (CARPETAS.get(p.name, "folder") if p.parent == HOME else "folder") + ",folder"
+    tipo = mimetypes.guess_type(p.name)[0] or ""
+    if tipo.startswith(("image/", "video/")) or tipo == "application/pdf":
+        return f"thumbnail://{p}"
+    if not tipo:
+        return "text-x-generic"
+    return f"{tipo.replace('/', '-')},{tipo.split('/')[0]}-x-generic,text-x-generic"
+
+
+def corta(p):
+    try:
+        r = p.relative_to(HOME)
+        return ["~", *r.parts]
+    except ValueError:
+        return ["/", *p.parts[1:]]
+
+
+def opcion(clave, valor):
+    sys.stdout.write(f"\0{clave}\x1f{valor}\n")
+
+
+def fila(texto, info, icon):
+    if "\n" in info or "\x1f" in info:
+        return
+    texto = texto.replace("\n", " ").encode("utf-8", "replace").decode()
+    sys.stdout.write(f"{texto}\0icon\x1f{icon}\x1finfo\x1f{info}\n")
+
+
+def cabecera(carpeta, ocultos, mensaje, busqueda=False):
+    opcion("use-hot-keys", "true")
+    opcion("data", json.dumps({"dir": str(carpeta), "hidden": ocultos, "search": busqueda}))
+    opcion("message", mensaje)
+
+
+def listar(carpeta, ocultos):
+    while not carpeta.is_dir():
+        carpeta = carpeta.parent
+    partes = [html.escape(x) for x in corta(carpeta)]
+    if len(partes) > 5:
+        partes = [partes[0], "…", *partes[-3:]]
+    partes[-1] = f"<b>{partes[-1]}</b>"
+    try:
+        entradas = [e for e in os.scandir(carpeta) if ocultos or not e.name.startswith(".")]
+        aviso = "" if entradas else "   <i>empty</i>"
+    except OSError:
+        entradas, aviso = [], "   <i>no permission</i>"
+    entradas.sort(key=lambda e: (not e.is_dir(), e.name.lower()))
+    if len(entradas) > MAX:
+        aviso = f"   <i>first {MAX} of {len(entradas)}</i>"
+    cabecera(carpeta, ocultos, "  ›  ".join(partes) + aviso)
+    if carpeta != carpeta.parent:
+        if entradas:                                 # deja marcado el primero, no la flecha
+            opcion("keep-selection", "true")
+            opcion("new-selection", "1")
+        fila("..", str(carpeta.parent), "go-up")
+    for e in entradas[:MAX]:
+        fila(e.name, e.path, icono(Path(e.path), e.is_dir()))
+
+
+def buscar(texto, carpeta, ocultos):
+    fd = shutil.which("fd") or shutil.which("fdfind")
+    if not fd:
+        return listar(carpeta, ocultos)
+    cmd = [fd, "--fixed-strings", "--ignore-case", "--absolute-path", "--max-results", str(MAX), "--color", "never"]
+    if ocultos:
+        cmd.append("--hidden")
+    try:
+        salida = subprocess.run([*cmd, "--", texto, str(HOME)], capture_output=True, text=True,
+                                errors="replace", timeout=8).stdout
+    except subprocess.TimeoutExpired:
+        salida = ""
+    rutas = [Path(x) for x in salida.splitlines()]
+    rutas.sort(key=lambda p: (len(p.parts), p.name.lower()))
+    cabecera(carpeta, ocultos, f"{len(rutas)} results for <b>{html.escape(texto)}</b> in your home folder", True)
+    if not rutas:
+        fila("..", str(carpeta), "go-previous")
+    for p in rutas:
+        fila(p.name, str(p), icono(p, p.is_dir()))
+
+
+def main():
+    retv = os.environ.get("ROFI_RETV")
+    if retv is None:
+        return abrir_menu()
+    sys.stdout.reconfigure(errors="replace")
+    try:
+        estado = json.loads(os.environ.get("ROFI_DATA") or "{}")
+    except ValueError:
+        estado = {}
+    carpeta = Path(estado.get("dir") or os.environ.get("HYDE_FILES_DIR") or HOME)
+    ocultos = bool(estado.get("hidden"))
+    elegido = os.environ.get("ROFI_INFO", "")
+
+    if retv == "1" and elegido:                      # Enter
+        p = Path(elegido)
+        if p.is_dir():
+            return listar(p, ocultos)
+        return lanzar("xdg-open", str(p))
+    if retv == "2" and len(sys.argv) > 1:            # texto que no esta en la lista: buscar en todo
+        return buscar(sys.argv[1], carpeta, ocultos)
+    if retv == "10":                                 # Alt+Enter: ver en el gestor de archivos
+        p = Path(elegido) if elegido else carpeta
+        destino = p if p.is_dir() else p.parent
+        try:
+            gestor = (AJUSTES / "filemanager").read_text().split() or ["nautilus"]
+        except OSError:
+            gestor = ["nautilus"]
+        return lanzar(*gestor, str(destino))
+    if retv == "11":                                 # Alt+H: archivos ocultos
+        return listar(carpeta, not ocultos)
+    if retv == "12":                                 # Alt+Arriba: carpeta de arriba, o salir de la busqueda
+        return listar(carpeta if estado.get("search") else carpeta.parent, ocultos)
+    listar(carpeta, ocultos)
+
+
+main()

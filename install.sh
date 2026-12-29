@@ -100,7 +100,7 @@ while IFS= read -r item; do
     elif ! $PRUEBA; then
         echo "$item" >> "$COPIA/nuevos.txt"   # no existia: restore.sh lo quita
     fi
-done < <(leer "$REPO/items.txt")
+done < <(leer "$REPO/items.txt"; echo .config/mimeapps.list)
 
 # --- Configuracion ------------------------------------------------------------
 paso "Configuracion"
@@ -141,6 +141,12 @@ if ! $PRUEBA; then
     if [ ! -e "$HOME/.local/bin/oh-my-posh" ] && [ -x /usr/bin/oh-my-posh ]; then
         ln -sfn /usr/bin/oh-my-posh "$HOME/.local/bin/oh-my-posh"
         echo ".local/bin/oh-my-posh" >> "$COPIA/nuevos.txt"
+    fi
+
+    # Las carpetas se abren en Nautilus (si no, puede ganar kitty), salvo que ya hayas elegido otra app
+    if command -v xdg-mime >/dev/null && [ -f /usr/share/applications/org.gnome.Nautilus.desktop ] \
+        && ! grep -qs '^inode/directory=' "$HOME/.config/mimeapps.list"; then
+        xdg-mime default org.gnome.Nautilus.desktop inode/directory || true
     fi
 
     # Iconos: solo se incluyen las carpetas grises, el resto sale de Kora

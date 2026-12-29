@@ -1,0 +1,128 @@
+/* Aplicaciones GTK3 y ventana de abrir/guardar archivos: mismos colores que el resto.
+   Los colores salen de colors.css, que matugen genera con el wallpaper. */
+@define-color hyde_bg @window_bg_color;
+@define-color hyde_fg @window_fg_color;
+@define-color hyde_1 mix(@window_bg_color, @window_fg_color, 0.05);
+@define-color hyde_2 mix(@window_bg_color, @window_fg_color, 0.10);
+@define-color hyde_3 mix(@window_bg_color, @window_fg_color, 0.17);
+@define-color hyde_tenue alpha(@window_fg_color, 0.60);
+
+/* Nombres que usa el tema Adwaita */
+@define-color theme_bg_color @hyde_bg;
+@define-color theme_fg_color @hyde_fg;
+@define-color theme_base_color @hyde_bg;
+@define-color theme_text_color @hyde_fg;
+@define-color theme_selected_bg_color @hyde_3;
+@define-color theme_selected_fg_color @hyde_fg;
+
+window.background, dialog, .dialog-vbox, box.view, stack, .view, treeview.view, iconview, list, viewport, scrolledwindow, paned, actionbar > revealer > box {
+    background-color: @hyde_bg;
+    color: @hyde_fg;
+}
+label, image { -gtk-icon-shadow: none; text-shadow: none; }
+
+/* Barra superior */
+headerbar, .titlebar {
+    background: @hyde_bg;
+    color: @hyde_fg;
+    border: none;
+    box-shadow: none;
+    padding: 8px 10px;
+    min-height: 40px;
+}
+headerbar .title { color: @hyde_fg; font-weight: 600; }
+
+/* Botones */
+button {
+    background: @hyde_2;
+    color: @hyde_fg;
+    border: none;
+    border-radius: 10px;
+    box-shadow: none;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+    padding: 6px 12px;
+    outline-color: alpha(@accent_color, 0.5);
+}
+button.image-button { padding: 6px 9px; }
+button:hover, button:checked, button:active { background: @hyde_3; color: @hyde_fg; }
+button:disabled { background: @hyde_1; color: alpha(@hyde_fg, 0.35); }
+button.flat, button.titlebutton { background: transparent; }
+button.flat:hover, button.titlebutton:hover { background: @hyde_2; }
+button.suggested-action, headerbar button.suggested-action {
+    background: @accent_bg_color;
+    color: @accent_fg_color;
+    font-weight: 600;
+}
+button.suggested-action label { color: inherit; }
+button.suggested-action:hover { background: mix(@accent_bg_color, @hyde_fg, 0.25); }
+button.suggested-action:disabled { background: @hyde_2; color: alpha(@hyde_fg, 0.35); }
+
+/* Ruta */
+.path-bar button { margin: 0 2px; border-radius: 10px; }
+.path-bar button:checked { background: @hyde_3; }
+.path-bar-box, filechooser actionbar > revealer > box { border: none; box-shadow: none; }
+filechooser .path-bar.linked > button { border-radius: 10px; }
+
+/* Panel lateral */
+placessidebar, placessidebar list, .sidebar, .sidebar list {
+    background-color: @hyde_1;
+    border: none;
+}
+placessidebar row, .sidebar row {
+    margin: 1px 8px;
+    padding: 1px 2px;
+    border-radius: 10px;
+    color: @hyde_tenue;
+}
+placessidebar list { padding-top: 6px; }
+placessidebar row:hover { background: @hyde_2; color: @hyde_fg; }
+placessidebar row:selected, placessidebar row:selected:hover { background: @hyde_3; color: @hyde_fg; }
+placessidebar row:selected image { color: @accent_color; }
+paned > separator { background: @hyde_1; min-width: 1px; min-height: 1px; }
+separator { background: @hyde_2; }
+
+/* Lista de archivos */
+treeview.view { border: none; }
+filechooser treeview.view { -GtkTreeView-vertical-separator: 12; -GtkTreeView-horizontal-separator: 8; }
+treeview.view:hover { background-color: @hyde_1; }
+treeview.view:selected, treeview.view:selected:focus, .view:selected, iconview:selected {
+    background-color: @hyde_3;
+    color: @hyde_fg;
+}
+treeview.view header button, treeview.view header button:hover {
+    background: @hyde_bg;
+    color: @hyde_tenue;
+    border: none;
+    border-radius: 0;
+    font-weight: 500;
+    padding: 6px 4px;
+}
+
+/* Campos, menus y otros */
+entry {
+    background: @hyde_1;
+    color: @hyde_fg;
+    border: 1px solid @hyde_2;
+    border-radius: 10px;
+    box-shadow: none;
+    padding: 4px 10px;
+    caret-color: @accent_color;
+}
+entry:focus { border-color: alpha(@accent_color, 0.6); }
+entry selection, label selection, textview selection { background: @accent_bg_color; color: @accent_fg_color; }
+menu, .menu, .context-menu, popover.background {
+    background: @hyde_1;
+    color: @hyde_fg;
+    border: 1px solid @hyde_3;
+    border-radius: 10px;
+    padding: 4px;
+}
+menuitem { border-radius: 7px; padding: 5px 8px; }
+menuitem:hover, modelbutton:hover { background: @hyde_3; color: @hyde_fg; }
+check, radio { background: @hyde_2; border: 1px solid @hyde_3; box-shadow: none; color: @hyde_fg; }
+check:checked, radio:checked, switch:checked { background: @accent_bg_color; border-color: @accent_bg_color; color: @accent_fg_color; }
+progressbar progress, scale highlight { background: @accent_bg_color; border-color: @accent_bg_color; }
+scrollbar { background: transparent; border: none; }
+scrollbar slider { background: @hyde_3; border-radius: 10px; }
+*:link, link { color: @accent_color; }

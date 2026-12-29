@@ -72,6 +72,7 @@ Para que la terminal de VS Code muestre los iconos y el logo, agrega esto a su `
 | --- | --- |
 | `Super` + `Enter` | Terminal |
 | `Super` + `Ctrl` + `Enter` | Lanzador de aplicaciones |
+| `Super` + `O` | Buscar y abrir archivos |
 | `Super` + `I` | Ajustes |
 | `Super` + `B` / `E` | Navegador / archivos |
 | `Super` + `Q` | Cerrar ventana |

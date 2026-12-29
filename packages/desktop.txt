@@ -33,6 +33,7 @@ brightnessctl
 cliphist
 curl
 eza
+fd
 figlet
 fzf
 git

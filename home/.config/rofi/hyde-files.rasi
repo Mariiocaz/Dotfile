@@ -1,0 +1,64 @@
+/* Selector de archivos (SUPER + O): el panel del lanzador y una cuadricula con miniaturas */
+@import "~/.config/rofi/hyde-launcher.rasi"
+
+window {
+    width:            64em;
+    height:           36em;
+}
+
+imagebox {
+    children:         [ "inputbar", "perfil", "textbox-ayuda" ];
+}
+
+textbox-ayuda {
+    expand:           false;
+    padding:          0.8em 1em;
+    border-radius:    10px;
+    background-color: @surface;
+    text-color:       @on-surface-variant;
+    font:             "JetBrainsMono Nerd Font 9";
+    content:          "Enter       open\nCtrl+Enter  search everywhere\nAlt+Enter   show in Files\nAlt+↑       go back\nAlt+H       hidden files";
+}
+
+entry {
+    placeholder:      "Search files";
+}
+
+listbox {
+    padding:          1em;
+    spacing:          0.6em;
+    children:         [ "message", "listview" ];
+}
+
+message {
+    padding:          0.8em 1em;
+    border-radius:    10px;
+    background-color: @surface-container;
+}
+
+textbox {
+    text-color:       @on-surface;
+}
+
+listview {
+    columns:          5;
+    lines:            4;
+    spacing:          0.5em;
+    fixed-columns:    true;
+    flow:             horizontal;
+}
+
+element {
+    orientation:      vertical;
+    spacing:          0.5em;
+    padding:          0.8em 0.5em;
+}
+
+element-icon {
+    size:             4em;
+    horizontal-align: 0.5;
+}
+
+element-text {
+    horizontal-align: 0.5;
+}

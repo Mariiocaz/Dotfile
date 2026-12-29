@@ -11,12 +11,12 @@
 
 /* ---- Configuration ---- */
 configuration {
-    modi:                       "drun,filebrowser,window,run";
+    modi:                       "drun,files:~/.config/ml4w/scripts/hyde-files,window,run";
     font:                       "Fira Sans 11";
     show-icons:                 true;
     display-drun:                " ";
     display-run:                 " ";
-    display-filebrowser:         "";
+    display-files:               "";
     display-window:              "";
 	drun-display-format:        "{name}";
     hover-select:               false;
@@ -26,6 +26,9 @@ configuration {
     window-format:              "{w} · {c} · {t}";
     click-to-exit: true;
     close-on-delete: true;
+    kb-custom-1: "Alt+Return";
+    kb-custom-2: "Alt+h";
+    kb-custom-3: "Alt+Up";
     kb-cancel: "Escape,MousePrimary";    
 }
 

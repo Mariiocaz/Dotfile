@@ -53,7 +53,7 @@ while IFS= read -r item; do
     if [ -e "$destino" ] || [ -L "$destino" ]; then apartar "$item" "$destino"; fi
     mkdir -p "$(dirname "$destino")"
     cp -a "$COPIA/files/$item" "$destino"
-done < <(grep -vE '^\s*(#|$)' "$AQUI/items.txt")
+done < <(grep -vE '^\s*(#|$)' "$AQUI/items.txt"; echo .config/mimeapps.list)
 
 echo "Listo. Lo que tenias recien quedo en $ACTUAL"
 if [ -f /etc/sddm.conf.d/10-hyde.conf ]; then

@@ -259,5 +259,10 @@ else
     # Inicio de sesion (SDDM) con el mismo fondo y colores
     "$HOME/.local/bin/hyde-sddm-sync" || warn "No se pudo actualizar el inicio de sesion"
 fi
+# La ventana de abrir/guardar archivos lee los colores al arrancar: se reinicia
+# su servicio, salvo que haya una abierta en este momento
+if ! "$SKIP_THEMING" && ! hyprctl clients -j 2>/dev/null | grep -q '"class": "xdg-desktop-portal-gtk"'; then
+    systemctl --user try-restart xdg-desktop-portal-gtk.service || true
+fi
 send_notification "Wallpaper Updated" "$(basename "$IMAGE_PATH")${MONITOR_OUTPUT:+ on output $MONITOR_OUTPUT}"
 info "Done"
