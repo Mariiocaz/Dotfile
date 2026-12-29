@@ -1,0 +1,35 @@
+{
+  "custom/appmenu": { "format": "\uf303" },
+  "cpu": { "format": "\uf4bc {usage}%" },
+  "memory": { "format": "\uefc5 {}%" },
+  "tray": { "icon-size": 16, "spacing": 8 },
+  "wlr/taskbar": { "icon-size": 16 },
+  "hyprland/window": { "max-length": 28 },
+  "hyprland/workspaces": { "persistent-workspaces": { "*": [1, 2, 3, 4, 5] } },
+  "network": {
+    "format-wifi": "\uf1eb {signalStrength}%",
+    "format-ethernet": "\uf6ff",
+    "format-disconnected": "\uf127"
+  },
+  "bluetooth": {
+    "format": "\uf293",
+    "format-connected": "\uf293 {num_connections}"
+  },
+  "custom/ml4w-welcome": {
+    "format": "\udb80\udc18",
+    "tooltip-format": "Left: Open Sidebar\nRight: Open Welcome"
+  },
+  "custom/exit": { "format": "\uf011" },
+  "custom/notification": {
+    "format-icons": {
+      "notification": "\uf0f3",
+      "none": "\uf0a2",
+      "dnd-notification": "\uf1f6",
+      "dnd-none": "\uf1f6",
+      "inhibited-notification": "\uf0f3",
+      "inhibited-none": "\uf0a2",
+      "dnd-inhibited-notification": "\uf1f6",
+      "dnd-inhibited-none": "\uf1f6"
+    }
+  }
+}

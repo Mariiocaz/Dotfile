@@ -1,0 +1,175 @@
+/* Notificaciones estilo HyDE minimal. Colores del wallpaper (matugen). */
+@import '../../colors.css';
+
+* {
+    all: unset;
+    font-family: "JetBrainsMono Nerd Font", "Font Awesome 7 Free", "Font Awesome 6 Free", sans-serif;
+    font-size: 13px;
+    color: @on_surface_variant;
+    transition: 200ms;
+}
+
+/* ---- Notificacion (flotante y en el centro) ---- */
+.notification {
+    background: @surface;
+    border: 2px solid @outline_variant;
+    border-radius: 12px;
+    padding: 10px;
+}
+
+.floating-notifications .notification {
+    margin: 8px 10px 4px 10px;
+}
+
+.control-center .notification {
+    background: @surface_container;
+    border: 1px solid @outline_variant;
+    margin: 4px 0;
+}
+
+.notification.critical {
+    border-color: @error;
+}
+
+.summary {
+    font-weight: bold;
+    font-size: 14px;
+    color: @on_surface;
+    padding: 2px 10px;
+}
+
+.body {
+    padding: 2px 10px;
+}
+
+.time {
+    font-size: 11px;
+    color: @outline;
+    padding: 2px 28px 2px 10px;
+}
+
+.notification-action {
+    background: @surface_container_high;
+    border-radius: 8px;
+    padding: 6px;
+    margin: 8px 4px 2px 4px;
+}
+
+.notification-action:hover {
+    background: @surface_container_highest;
+}
+
+.close-button {
+    background: @surface_container_high;
+    border-radius: 8px;
+    padding: 2px;
+    margin: 14px 18px 0 0;
+}
+
+.close-button:hover {
+    background: @surface_container_highest;
+}
+
+progress,
+trough highlight {
+    background: @primary;
+    border-radius: 6px;
+}
+
+/* ---- Centro de control ---- */
+.control-center {
+    background: @surface;
+    border: 2px solid @outline_variant;
+    border-radius: 12px;
+    margin: 8px;
+    padding: 12px;
+}
+
+.widget-dnd,
+.widget-title {
+    margin: 6px 6px 10px 6px;
+}
+
+.widget-title > label {
+    font-size: 16px;
+    font-weight: bold;
+    color: @on_surface;
+}
+
+.widget-title button {
+    background: @surface_container;
+    border-radius: 10px;
+    padding: 6px 14px;
+}
+
+.widget-title button:hover {
+    background: @surface_container_high;
+}
+
+.widget-dnd > switch {
+    background: @surface_container_high;
+    border: 1px solid @outline_variant;
+    border-radius: 14px;
+}
+
+.widget-dnd > switch:checked {
+    background: @primary;
+}
+
+.widget-dnd > switch slider {
+    background: @outline;
+    border-radius: 11px;
+    min-width: 20px;
+    min-height: 20px;
+    margin: 2px;
+}
+
+.widget-dnd > switch:checked slider {
+    background: @surface;
+}
+
+.widget-buttons-grid {
+    margin: 2px 0 10px 0;
+}
+
+.widget-buttons-grid button {
+    background: @surface_container;
+    border-radius: 10px;
+    padding: 14px 24px;
+    margin: 4px;
+}
+
+.widget-buttons-grid button label {
+    font-size: 16px;
+}
+
+.widget-buttons-grid button:hover {
+    background: @surface_container_high;
+}
+
+.widget-buttons-grid button.toggle:checked label {
+    color: @primary;
+}
+
+/* ---- Grupos ---- */
+.notification-group {
+    margin: 2px 4px;
+}
+
+.notification-group-headers {
+    font-weight: bold;
+    color: @on_surface;
+}
+
+.notification-group-collapse-button,
+.notification-group-close-all-button {
+    background: @surface_container;
+    border-radius: 8px;
+    padding: 5px;
+    margin: 2px;
+}
+
+.notification-group-collapse-button:hover,
+.notification-group-close-all-button:hover {
+    background: @surface_container_high;
+}

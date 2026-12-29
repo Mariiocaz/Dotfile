@@ -1,0 +1,70 @@
+#!/usr/bin/python3 -I
+"""Paleta calida desde el wallpaper (estilo HyDE minimal sobre ML4W).
+
+ML4W llama a ~/.local/bin/matugen si existe. Este script busca el tono calido mas
+presente en la imagen y le pide la paleta al matugen real a partir de ese color.
+Para volver a los colores normales de ML4W: borra este archivo y cambia el wallpaper.
+"""
+import colorsys, json, os, re, subprocess, sys
+
+REAL = "/usr/bin/matugen"
+CENTRO = 28          # tono ideal en grados: 0 rojo, 28 naranjo, 55 amarillo
+RANGO = 32           # cuanto se puede alejar del ideal
+RESPALDO = "#c79a6b" # arena, para wallpapers sin tonos calidos
+TINTE = 0.5          # tinte calido de los grises: 0 gris puro, 1 gris apenas calido
+GRISES = re.compile(r"(on_)?(background|surface.*)|outline.*|inverse_(on_)?surface|secondary_container")
+
+
+def tono_calido(img):
+    txt = subprocess.run(
+        ["magick", img + "[0]", "-alpha", "off", "-resize", "160x160!", "-colors", "48",
+         "-depth", "8", "-format", "%c", "histogram:info:-"],
+        capture_output=True, text=True, check=True, timeout=30).stdout
+    total, mejor, mejor_p = 0, None, 0
+    for n, hexa in re.findall(r"^\s*(\d+):.*?#([0-9A-Fa-f]{6})", txt, re.M):
+        n = int(n); total += n
+        r, g, b = (int(hexa[i:i + 2], 16) / 255 for i in (0, 2, 4))
+        h, s, v = colorsys.rgb_to_hsv(r, g, b)
+        d = abs((h * 360 - CENTRO + 180) % 360 - 180)
+        if d > RANGO or s < 0.25 or v < 0.30:
+            continue
+        p = n * s * v * (1 - d / (RANGO * 1.2))
+        if p > mejor_p:
+            mejor, mejor_p = "#" + hexa.lower(), p
+    return mejor if mejor and mejor_p > total * 0.001 else RESPALDO
+
+
+def grises(color, modo_activo):
+    """Fondos, lineas y textos del esquema neutro, casi sin saturacion."""
+    txt = subprocess.run([REAL, "color", "hex", color, "-t", "scheme-neutral", "-m", modo_activo, "--dry-run",
+                          "--json", "hex", "-q"],
+                         capture_output=True, text=True, check=True, timeout=30).stdout
+    out = {}
+    for nombre, modos in json.loads(txt)["colors"].items():
+        if not GRISES.fullmatch(nombre) or nombre == "surface_tint":
+            continue
+        out[nombre] = {}
+        for modo, c in modos.items():
+            rgb = [int(c["color"].lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]
+            m = sum(rgb) / 3
+            h = "#" + "".join(f"{round(m + (x - m) * TINTE):02x}" for x in rgb)
+            out[nombre][modo] = {"hex": h, "color": h}
+    return out
+
+
+
+args = sys.argv[1:]
+if args[:1] == ["image"] and len(args) > 1 and "--show-source-colors" not in args:
+    try:
+        resto = args[2:]
+        if "--source-color-index" in resto:
+            i = resto.index("--source-color-index"); del resto[i:i + 2]
+        # la plantilla de pywalfox necesita la ruta del wallpaper
+        color = tono_calido(args[1])
+        modo = next((resto[i + 1] for i, a in enumerate(resto[:-1]) if a in ("-m", "--mode")), "dark")
+        args = ["color", "hex", color] + resto + [
+            "--import-json-string", json.dumps({"image": args[1], "colors": grises(color, modo)})]
+    except Exception as e:
+        print(f"matugen calido: {e}; uso el color normal", file=sys.stderr)
+        args = sys.argv[1:]
+os.execv(REAL, [REAL] + args)

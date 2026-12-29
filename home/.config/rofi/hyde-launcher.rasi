@@ -1,0 +1,49 @@
+/* Lanzador de apps: wallpaper a la izquierda, lista a la derecha */
+@import "~/.config/rofi/hyde-base.rasi"
+
+window {
+    width:            44em;
+    height:           26em;
+}
+
+mainbox {
+    orientation:      horizontal;
+    children:         [ "imagebox", "listbox" ];
+}
+
+imagebox {
+    expand:           false;
+    width:            18em;
+    padding:          1em;
+    orientation:      vertical;
+    background-image: url("~/.cache/ml4w/hyprland-dotfiles/square_wallpaper.png", height);
+    children:         [ "inputbar", "dummy", "mode-switcher" ];
+}
+
+dummy {
+    expand:           true;
+}
+
+mode-switcher {
+    expand:           false;
+    orientation:      horizontal;
+    spacing:          0.6em;
+}
+
+button {
+    padding:          0.7em;
+    border-radius:    10px;
+    cursor:           pointer;
+    background-color: @surface;
+    text-color:       @outline;
+}
+
+button selected {
+    background-color: @surface-container-high;
+    text-color:       @primary;
+}
+
+listbox {
+    padding:          1em;
+    children:         [ "message", "listview" ];
+}

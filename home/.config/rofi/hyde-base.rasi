@@ -1,0 +1,89 @@
+/* Base comun del estilo HyDE minimal. Colores del wallpaper (matugen). */
+@import "~/.config/rofi/colors.rasi"
+
+* {
+    font:             "JetBrainsMono Nerd Font 10";
+    background-color: transparent;
+    text-color:       @on-surface-variant;
+}
+
+window {
+    enabled:          true;
+    fullscreen:       false;
+    location:         center;
+    anchor:           center;
+    transparency:     "real";
+    cursor:           "default";
+    border:           2px;
+    border-color:     @outline-variant;
+    border-radius:    12px;
+    background-color: @surface;
+}
+
+inputbar {
+    enabled:          true;
+    spacing:          0.8em;
+    padding:          0.8em 1em;
+    border-radius:    10px;
+    background-color: @surface-container;
+    children:         [ "textbox-prompt-colon", "entry" ];
+}
+
+textbox-prompt-colon {
+    expand:           false;
+    str:              " ";
+    text-color:       @primary;
+}
+
+entry {
+    cursor:            text;
+    text-color:        @on-surface;
+    placeholder:       "Search";
+    placeholder-color: @outline;
+}
+
+listview {
+    enabled:          true;
+    columns:          1;
+    spacing:          4px;
+    cycle:            true;
+    scrollbar:        false;
+    layout:           vertical;
+    cursor:           "default";
+}
+
+element {
+    spacing:          0.9em;
+    padding:          0.55em 0.8em;
+    border-radius:    10px;
+    cursor:           pointer;
+}
+
+element selected {
+    background-color: @surface-container-high;
+}
+
+element-icon {
+    size:             1.9em;
+    cursor:           inherit;
+}
+
+element-text {
+    vertical-align:   0.5;
+    cursor:           inherit;
+    text-color:       inherit;
+}
+
+element selected.normal,
+element selected.active,
+element selected.urgent {
+    text-color:       @on-surface;
+}
+
+message, error-message {
+    padding:          0.8em;
+}
+
+textbox {
+    text-color:       @on-surface-variant;
+}

@@ -1,0 +1,72 @@
+{
+    // Estilo HyDE para ML4W. Las definiciones de modulos estan en modules-hyde.json
+    "layer": "top",
+    "margin-top": 6,
+    "margin-bottom": 0,
+    "margin-left": 8,
+    "margin-right": 8,
+    "spacing": 0,
+    // El primer include tiene prioridad
+    "include": [
+        "~/.config/waybar/themes/hyde/modules-hyde.json",
+        "~/.config/ml4w/settings/waybar-quicklinks.json",
+        "~/.config/waybar/modules.json"
+    ],
+    "modules-left": [
+        "group/hyde-system",
+        "group/hyde-clock",
+        "hyprland/workspaces"
+    ],
+    "modules-center": [
+        "wlr/taskbar",
+        //"hyprland/window",
+        "custom/empty"
+    ],
+    "modules-right": [
+        "group/hyde-status",
+        "group/hyde-tray",
+        "group/hyde-actions"
+    ],
+    "group/hyde-system": {
+        "orientation": "inherit",
+        "modules": [
+            "custom/appmenu",
+            "cpu",
+            "memory"
+        ]
+    },
+    "group/hyde-clock": {
+        "orientation": "inherit",
+        "modules": [
+            "custom/hypridle",
+            "clock"
+        ]
+    },
+    "group/hyde-status": {
+        "orientation": "inherit",
+        "modules": [
+            "custom/updates",
+            "network",
+            "bluetooth",
+            "pulseaudio"
+        ]
+    },
+    "group/hyde-tray": {
+        "orientation": "inherit",
+        "modules": [
+            "tray",
+            "battery"
+        ]
+    },
+    "group/hyde-actions": {
+        "orientation": "inherit",
+        "modules": [
+            "custom/cliphist",
+            "custom/hyprshade",
+            "power-profiles-daemon",
+            "custom/notification",
+            "custom/ml4w-welcome",
+            "custom/exit"
+        ]
+    }
+}

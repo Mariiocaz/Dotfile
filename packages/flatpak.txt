@@ -1,0 +1,3 @@
+# Flatpak, opcionales: ./install.sh --apps
+com.slack.Slack
+io.github.alainm23.planify

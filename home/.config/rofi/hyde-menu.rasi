@@ -1,0 +1,19 @@
+/* Menus: portapapeles, capturas, temas de waybar, atajos, etc. */
+@import "~/.config/rofi/hyde-base.rasi"
+
+window {
+    width:            38em;
+}
+
+mainbox {
+    padding:          1em;
+    spacing:          0.8em;
+    orientation:      vertical;
+    children:         [ "inputbar", "message", "listview" ];
+}
+
+listview {
+    lines:            8;
+    dynamic:          true;
+    fixed-height:     false;
+}

@@ -1,0 +1,8 @@
+/* Colores generados por matugen desde el wallpaper */
+@import '../../../colors.css';
+
+@define-color pill_bg alpha(@background, 0.88);
+@define-color pill_fg @on_surface;
+@define-color warning #ff9a3c;
+
+@import '../style.css';

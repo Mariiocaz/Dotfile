@@ -1,0 +1,10 @@
+# Wallpapers que se incluyen en el repositorio (uno por linea).
+# Estos vienen con ML4W. Para sumar otro, escribe su nombre y ejecuta ./sync.sh
+# Ojo: el repositorio es publico; agrega solo imagenes que puedas compartir.
+default.jpg
+golden-horizon.jpg
+minimal-waves.jpg
+mountain.jpg
+mountain_range.jpg
+Nocturne-of-Steel-and-Glass.jpg
+strata-looping.jpg

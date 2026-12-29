@@ -1,0 +1,11 @@
+# Apps personales, opcionales: ./install.sh --apps
+discord
+gnome-calendar
+obsidian-bin
+onlyoffice-bin
+sidra-bin
+steam
+tailscale
+visual-studio-code-bin
+vlc
+zotero

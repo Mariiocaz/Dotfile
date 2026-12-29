@@ -1,0 +1,191 @@
+/* Estilo HyDE: barra transparente y modulos agrupados en pildoras */
+
+* {
+    font-family: "JetBrainsMono Nerd Font", "Font Awesome 7 Free", "Font Awesome 7 Brands", "Font Awesome 6 Free", sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background: transparent;
+}
+
+/* ---- Pildoras ---- */
+#hyde-system,
+#hyde-clock,
+#hyde-status,
+#hyde-tray,
+#hyde-actions,
+#workspaces,
+#taskbar,
+#window {
+    background: @pill_bg;
+    color: @pill_fg;
+    border-radius: 16px;
+    padding: 0 6px;
+}
+
+#hyde-system,
+#hyde-clock,
+#workspaces,
+#taskbar {
+    margin-right: 8px;
+}
+
+#hyde-status,
+#hyde-tray {
+    margin-right: 8px;
+}
+
+/* ---- Modulos ---- */
+#custom-appmenu,
+#cpu,
+#memory,
+#custom-hypridle,
+#clock,
+#custom-updates,
+#network,
+#bluetooth,
+#pulseaudio,
+#tray,
+#battery,
+#custom-cliphist,
+#custom-hyprshade,
+#power-profiles-daemon,
+#custom-notification,
+#custom-exit {
+    color: @pill_fg;
+    padding: 7px 7px;
+}
+
+#custom-appmenu {
+    color: @primary;
+    font-size: 16px;
+    padding-right: 9px;
+}
+
+#window {
+    padding: 0 14px;
+    font-weight: normal;
+}
+
+window#waybar.empty #window,
+#taskbar.empty {
+    background: transparent;
+    padding: 0;
+    margin: 0;
+}
+
+/* ---- Workspaces: el activo se estira ---- */
+#workspaces {
+    padding: 0 4px;
+}
+
+#workspaces button {
+    color: @pill_fg;
+    background: transparent;
+    border-radius: 12px;
+    padding: 0 6px;
+    margin: 4px 2px;
+    box-shadow: none;
+    text-shadow: none;
+    transition: all 0.3s cubic-bezier(.55, -0.68, .48, 1.68);
+}
+
+#workspaces button.empty {
+    color: @outline;
+}
+
+#workspaces button.active {
+    color: @on_primary;
+    background: @primary;
+    padding: 0 14px;
+}
+
+#workspaces button:hover {
+    color: @on_tertiary;
+    background: @tertiary;
+}
+
+#workspaces button.urgent {
+    color: @on_error;
+    background: @error;
+}
+
+/* ---- Taskbar ---- */
+#taskbar button {
+    border-radius: 12px;
+    padding: 0 6px;
+    margin: 4px 2px;
+    box-shadow: none;
+    transition: all 0.3s ease;
+}
+
+#taskbar button.active {
+    background: @secondary_container;
+    padding: 0 12px;
+}
+
+#taskbar button:hover {
+    background: @surface_container_highest;
+}
+
+/* ---- Estados ---- */
+#pulseaudio.muted,
+#network.disconnected {
+    color: @outline;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: @primary;
+}
+
+#battery.warning:not(.charging) {
+    color: @warning;
+}
+
+#battery.critical:not(.charging),
+#custom-updates.red,
+#custom-hypridle.notactive,
+#custom-exit {
+    color: @error;
+}
+
+#custom-updates.yellow {
+    color: @warning;
+}
+
+/* Orbita: abre la barra lateral de ML4W */
+#custom-ml4w-welcome {
+    color: @pill_fg;
+    font-size: 16px;
+    padding: 0 9px 0 7px;
+}
+
+/* ---- Tooltips y menus ---- */
+tooltip {
+    background: @background;
+    border: 1px solid @outline_variant;
+    border-radius: 12px;
+}
+
+tooltip label {
+    color: @on_surface;
+    padding: 4px;
+}
+
+menu {
+    background: @background;
+    color: @on_surface;
+    border-radius: 12px;
+    padding: 4px;
+}
+
+menuitem:hover {
+    background: @secondary_container;
+    border-radius: 8px;
+}

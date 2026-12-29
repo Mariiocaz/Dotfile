@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Copia el wallpaper difuminado y los colores actuales al inicio de sesion (SDDM).
+# Lo llama ml4w-wallpaper cada vez que cambia el fondo.
+set -eu
+DATOS="${1:-/usr/share/sddm/themes/hyde-minimal/datos}"
+[ -w "$DATOS" ] || exit 0
+cp "$HOME/.cache/ml4w/hyprland-dotfiles/blurred_wallpaper.png" "$DATOS/fondo.png.tmp"
+mv "$DATOS/fondo.png.tmp" "$DATOS/fondo.png"
+jq -r '"[General]\nsurface=\(.surface)\nsurface_high=\(.surface_container_high)\nline=\(.outline_variant)\noutline=\(.outline)\ntext=\(.on_surface_variant)\ntext_strong=\(.on_surface)\nprimary=\(.primary)\nerror=\(.error)"' \
+    "$HOME/.config/ml4w/colors/colors.json" > "$DATOS/colores.conf.tmp"
+mv "$DATOS/colores.conf.tmp" "$DATOS/colores.conf"
+chmod 644 "$DATOS/fondo.png" "$DATOS/colores.conf"

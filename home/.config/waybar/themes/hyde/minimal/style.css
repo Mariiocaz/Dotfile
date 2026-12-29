@@ -1,0 +1,36 @@
+/* Minimal: todo neutro y un solo acento (@primary), generado desde el wallpaper */
+@import '../../../colors.css';
+
+@define-color pill_bg alpha(@background, 0.80);
+@define-color pill_fg @on_surface_variant;
+@define-color warning @on_surface_variant;
+
+@import '../style.css';
+
+/* Sin color propio: menu, apagado, actualizaciones, bateria cargando */
+#custom-appmenu,
+#custom-exit,
+#custom-updates.red,
+#custom-updates.yellow,
+#battery.charging,
+#battery.plugged {
+    color: @pill_fg;
+}
+
+/* Workspace activo: tinte suave con el acento en el numero */
+#workspaces button.active {
+    color: @primary;
+    background: alpha(@primary, 0.16);
+}
+
+#workspaces button:hover {
+    color: @on_surface;
+    background: alpha(@on_surface, 0.10);
+}
+
+#taskbar button.active,
+#taskbar button:hover {
+    background: alpha(@on_surface, 0.10);
+}
+
+/* Lo unico que avisa en color: bateria critica, inactividad desactivada y urgentes */

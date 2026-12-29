@@ -1,0 +1,7 @@
+# Desde el AUR
+bibata-cursor-theme-bin
+grimblast-git
+hyprsysteminfo
+kora-icon-theme
+oh-my-posh-bin
+python-pywalfox
