@@ -1,6 +1,6 @@
 -- -----------------------------------------------------
 -- Animations
--- name "HyDE": las curvas de "Dynamic"; el borde gira una vez al enfocar, no en bucle
+-- name "HyDE": como "Dynamic" pero sin rebote (ninguna curva pasa de 1 ni baja de 0); el borde gira una vez al enfocar, no en bucle
 -- -----------------------------------------------------
 
 --------------------------------------------------------------------------------
@@ -15,9 +15,9 @@ hl.config({
 --------------------------------------------------------------------------------
 -- Animation Curves (Bezier)
 --------------------------------------------------------------------------------
-hl.curve("wind", { type = "bezier", points = { {0.05, 0.9}, {0.1, 1.05} } })
-hl.curve("winIn", { type = "bezier", points = { {0.1, 1.1}, {0.1, 1.1} } })
-hl.curve("winOut", { type = "bezier", points = { {0.3, -0.3}, {0, 1} } })
+hl.curve("wind", { type = "bezier", points = { {0.05, 0.9}, {0.1, 1} } })
+hl.curve("winIn", { type = "bezier", points = { {0.1, 0.9}, {0.1, 1} } })
+hl.curve("winOut", { type = "bezier", points = { {0.3, 0}, {0, 1} } })
 hl.curve("liner", { type = "bezier", points = { {1, 1}, {1, 1} } })
 
 --------------------------------------------------------------------------------
@@ -29,5 +29,7 @@ hl.animation({ leaf = "windowsOut", enabled = true, speed = 5, bezier = "winOut"
 hl.animation({ leaf = "windowsMove", enabled = true, speed = 5, bezier = "wind", style = "slide" })
 hl.animation({ leaf = "border", enabled = true, speed = 1, bezier = "liner" })
 hl.animation({ leaf = "borderangle", enabled = true, speed = 30, bezier = "liner", style = "once" })
-hl.animation({ leaf = "fade", enabled = true, speed = 10, bezier = "default" })
+-- Sin fundidos: ventanas, lanzador, paneles y menus aparecen y desaparecen con su
+-- opacidad final. Para recuperarlos: enabled = true, speed = 10, bezier = "default"
+hl.animation({ leaf = "fade", enabled = false })
 hl.animation({ leaf = "workspaces", enabled = true, speed = 5, bezier = "wind" })
