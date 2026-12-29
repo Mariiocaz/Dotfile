@@ -8,6 +8,7 @@ cd "$REPO"
 EXCLUIR=(
     --exclude='*.bak' --exclude='*.tmp' --exclude='.git'
     --exclude='fish_variables'          # estado de fish, con rutas del usuario
+    --exclude='/bookmarks'              # tus carpetas marcadas en las ventanas de archivos
     --exclude='hyprlock-ml4w.conf'
     --exclude='/wallpapers/'            # se copian aparte, segun wallpapers.txt
     --exclude='/teclado-original/'      # copia de seguridad de cada equipo
